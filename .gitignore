@@ -1,0 +1,21 @@
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Byte-compiled
+__pycache__/
+*.py[cod]
+
+# Poetry / venv
+.venv/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Env
+.env
+
+.idea/
