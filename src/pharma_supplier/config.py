@@ -4,7 +4,7 @@ class Settings(BaseSettings):
     host: str = "localhost"
     db_name: str = "postgres"
     db_user: str = "postgres"
-    db_password: str = ""
+    db_password: str
 
     model_config = SettingsConfigDict(
         env_file=".env",
