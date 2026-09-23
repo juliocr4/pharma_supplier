@@ -8,7 +8,9 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "pydantic-settings (>=2.15.0,<3.0.0)"
+    "pydantic-settings (>=2.15.0,<3.0.0)",
+    "sqlalchemy (>=2.0.54,<3.0.0)",
+    "psycopg (>=3.3.6,<4.0.0)"
 ]
 
 [build-system]
@@ -18,10 +20,14 @@ build-backend = "poetry.core.masonry.api"
 [dependency-groups]
 dev = [
     "pytest (>=9.1.1,<10.0.0)",
-    "pytest-cov (>=7.1.0,<8.0.0)"
+    "pytest-cov (>=7.1.0,<8.0.0)",
+    "testcontainers[postgres] (>=4.15.0,<5.0.0)"
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
 addopts = "-ra -q --cov=pharma_supplier --cov-report=term-missing"
+markers = [
+    "integration: marks tests that require a real database (deselect with '-m \"not integration\"')",
+]
