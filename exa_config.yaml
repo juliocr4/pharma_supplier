@@ -1,0 +1,20 @@
+query: "Encuentra tiendas online de medicamentos en colombia, omite redes sociales, de noticias o información. Trae únicamente las páginas donde se puede comprar"
+output_schema:
+  type: "object"
+  additionalProperties: false
+  required:
+    - "stores"
+  properties:
+    stores:
+      type: "array"
+      items:
+        type: "object"
+        additionalProperties: false
+        required:
+          - "store_name"
+          - "root_url"
+        properties:
+          store_name:
+            type: "string"
+          url_root:
+            type: "string"

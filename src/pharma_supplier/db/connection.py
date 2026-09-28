@@ -7,7 +7,7 @@ from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
-from pharma_supplier.config import Settings, settings
+from pharma_supplier.config import DBSettings, db_settings
 
 logger = logging.getLogger(__name__)
 
@@ -22,7 +22,7 @@ class DatabaseConnection:
                 ...
     """
 
-    def __init__(self, config: Settings = settings) -> None:
+    def __init__(self, config: DBSettings = db_settings) -> None:
         self._config = config
         self._engine: Engine | None = None
         self._session_factory: sessionmaker[Session] | None = None
@@ -30,9 +30,9 @@ class DatabaseConnection:
     @property
     def url(self) -> str:
         return (
-            f"postgresql+psycopg://{self._config.db_user}:"
-            f"{self._config.db_password}@{self._config.host}/"
-            f"{self._config.db_name}"
+            f"postgresql+psycopg://{self._config.user}:"
+            f"{self._config.password}@{self._config.host}/"
+            f"{self._config.name}"
         )
 
     def connect(self) -> None:
@@ -40,7 +40,7 @@ class DatabaseConnection:
             return
         self._engine = create_engine(self.url, pool_pre_ping=True)
         self._session_factory = sessionmaker(bind=self._engine, expire_on_commit=False)
-        logger.info("Database engine created for host=%s db=%s", self._config.host, self._config.db_name)
+        logger.info("Database engine created for host=%s db=%s", self._config.host, self._config.name)
 
     def disconnect(self) -> None:
         if self._engine is not None:
