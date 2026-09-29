@@ -12,7 +12,8 @@ dependencies = [
     "sqlalchemy (>=2.0.54,<3.0.0)",
     "psycopg (>=3.3.6,<4.0.0)",
     "exa-py (>=2.22.2,<3.0.0)",
-    "pyyaml (>=6.0.3,<7.0.0)"
+    "pyyaml (>=6.0.3,<7.0.0)",
+    "tqdm (>=4.70.1,<5.0.0)"
 ]
 
 [build-system]
@@ -34,3 +35,7 @@ addopts = "-ra -q --cov=pharma_supplier --cov-report=term-missing"
 markers = [
     "integration: marks tests that require a real database (deselect with '-m \"not integration\"')",
 ]
+
+[project.scripts]
+get-sites = "pharma_supplier.scrapping.get_sites:main"
+get-robots = "pharma_supplier.scrapping.get_robots:main"

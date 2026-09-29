@@ -17,8 +17,9 @@ class Website(Base):
         {"schema": "pharma_supplier"}
     )
 
-    id: Mapped[int] = mapped_column(primary_key=True)
+    website_id: Mapped[int] = mapped_column(primary_key=True)
     root_url: Mapped[str] = mapped_column(String(512), index=True)
+    verified_url: Mapped[str | None] = mapped_column(String(512), nullable = True)
     store_name: Mapped[str | None] = mapped_column(String(512), nullable=True)
     scraped_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 

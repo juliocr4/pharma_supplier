@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from pharma_supplier.db.models import Product, Website
 from pharma_supplier.schemas.product import ProductCreate, ProductUpdate
-from pharma_supplier.schemas.website import WebsiteCreate
+from pharma_supplier.schemas.website import WebsiteCreate, WebsiteUpdate
 
 
 class WebsiteRepository:
@@ -23,7 +23,7 @@ class WebsiteRepository:
     def get(self, website_id: int) -> Website | None:
         return self._session.get(Website, website_id)
 
-    '''def update(self, website_id: int, data: WebsiteUpdate) -> Website | None:
+    def update(self, website_id: int, data: WebsiteUpdate) -> Website | None:
         website = self.get(website_id)
         if website is None:
             return None
@@ -31,7 +31,7 @@ class WebsiteRepository:
             setattr(website, field, value)
         self._session.commit()
         self._session.refresh(website)
-        return website'''
+        return website
 
     def delete(self, website_id: int) -> bool:
         website = self.get(website_id)

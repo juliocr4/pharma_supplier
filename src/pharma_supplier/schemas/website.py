@@ -3,7 +3,7 @@ from __future__ import annotations
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, TypeAdapter, field_validator
 _http_url = TypeAdapter(HttpUrl)
 
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import urlsplit
 
 
 class WebsiteCreate(BaseModel):
@@ -25,7 +25,7 @@ class WebsiteCreate(BaseModel):
         url = _http_url.validate_python(value)
         parts = urlsplit(str(url))
 
-        host = (parts.hostname or "").removeprefix("www.")
+        host = (parts.hostname or "")
         if not host:
             raise ValueError("invalid host")
 
@@ -35,3 +35,7 @@ class WebsiteCreate(BaseModel):
     @classmethod
     def empty_store_name_to_none(cls, value: str | None) -> str | None:
         return value or None
+
+
+class WebsiteUpdate(BaseModel):
+    verified_url: str
