@@ -15,6 +15,18 @@ CREATE TABLE pharma_supplier.websites (
     scraped_at TIMESTAMPTZ DEFAULT now()
 );
 
+DROP TABLE IF EXISTS pharma_supplier.robots
+CREATE TABLE pharma_supplier.robots (
+	website_id int,
+	found_robots boolean,
+	status_code int,
+	message TEXT, 
+	scraped_at TIMESTAMPTZ DEFAULT now(),
+	CONSTRAINT fk_website
+    FOREIGN KEY (website_id)
+    REFERENCES pharma_supplier.websites(website_id)
+);
+
 DROP TABLE IF EXISTS pharma_supplier.maps;
 CREATE TABLE pharma_supplier.maps (
     map_id SERIAL PRIMARY KEY,
@@ -24,3 +36,4 @@ CREATE TABLE pharma_supplier.maps (
     FOREIGN KEY (website_id)
     REFERENCES pharma_supplier.websites(website_id)
 );
+

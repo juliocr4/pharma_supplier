@@ -5,10 +5,11 @@ from urllib.parse import urlsplit, urlunsplit
 
 import requests
 from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
 from sqlalchemy import select
 from tqdm import tqdm
 from tqdm.contrib.logging import logging_redirect_tqdm
-from urllib3.util.retry import Retry
 
 from pharma_supplier.logger_config import get_logger
 from pharma_supplier.db.connection import DatabaseConnection
@@ -54,7 +55,7 @@ def build_session() -> requests.Session:
     retry = Retry(
         total=2,
         backoff_factor=0.5,
-        status_forcelist=(429, 500, 502, 503, 504),
+        status_forcelist=(403, 429, 500, 502, 503, 504),
         respect_retry_after_header=True,
         raise_on_status=False,
     )
