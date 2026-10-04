@@ -1,8 +1,12 @@
 from exa_py import Exa
-from src.pharma_supplier.config import APIKeysSettings, ExaSettings
-from src.pharma_supplier.schemas.website import WebsiteCreate
-from src.pharma_supplier.db.connection import DatabaseConnection
-from src.pharma_supplier.db.repository import WebsiteRepository
+from pharma_supplier.config import APIKeysSettings, ExaSettings
+from pharma_supplier.schemas.website import WebsiteCreate
+from pharma_supplier.db.connection import DatabaseConnection
+from pharma_supplier.db.repositories import WebsiteRepository
+
+from pharma_supplier.logger_config import get_logger
+
+log = get_logger("get_sites")
 
 
 def main():

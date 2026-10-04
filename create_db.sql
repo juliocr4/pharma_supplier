@@ -10,30 +10,33 @@ DROP TABLE IF EXISTS pharma_supplier.websites;
 CREATE TABLE pharma_supplier.websites (
     website_id SERIAL PRIMARY KEY,
     root_url VARCHAR(512) NOT NULL,
-    verified_url VARCHAR(512),
     store_name VARCHAR(512),
-    scraped_at TIMESTAMPTZ DEFAULT now()
+    scraped_at TIMESTAMPTZ DEFAULT now(),
+    CONSTRAINT uq_root_url UNIQUE (root_url)
 );
 
-DROP TABLE IF EXISTS pharma_supplier.robots
+DROP TABLE IF EXISTS pharma_supplier.robots;
 CREATE TABLE pharma_supplier.robots (
-	website_id int,
-	found_robots boolean,
-	status_code int,
-	message TEXT, 
+    robot_id SERIAL PRIMARY KEY,
+	website_id INT,
+	url VARCHAR(512),
+	found_robots BOOLEAN,
+	filename VARCHAR(512),
+	status_code INT,
+	error TEXT,
 	scraped_at TIMESTAMPTZ DEFAULT now(),
 	CONSTRAINT fk_website
     FOREIGN KEY (website_id)
     REFERENCES pharma_supplier.websites(website_id)
 );
 
-DROP TABLE IF EXISTS pharma_supplier.maps;
-CREATE TABLE pharma_supplier.maps (
-    map_id SERIAL PRIMARY KEY,
-    website_id int,
-    map_url VARCHAR(512),
-    CONSTRAINT fk_website
-    FOREIGN KEY (website_id)
-    REFERENCES pharma_supplier.websites(website_id)
-);
+DROP TABLE IF EXISTS pharma_supplier.sitemaps;
+CREATE TABLE pharma_supplier.sitemaps (
+    sitemap_id SERIAL PRIMARY KEY,
+	website_id INT,
+	url VARCHAR(512),
+	founded_in_robots BOOLEAN
+	CONSTRAINT sitemaps_url_unique UNIQUE (url)
+	);
 
+\c postgres;

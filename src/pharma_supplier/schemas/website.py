@@ -35,7 +35,3 @@ class WebsiteCreate(BaseModel):
     @classmethod
     def empty_store_name_to_none(cls, value: str | None) -> str | None:
         return value or None
-
-
-class WebsiteUpdate(BaseModel):
-    verified_url: str
