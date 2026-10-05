@@ -65,10 +65,12 @@ def build_session() -> requests.Session:
 
 
 def fetch_robots(session: requests.Session, website_id: int, root_url: str) -> FetchResult:
-    robot = RobotCreate(website_id = website_id)
+    bases = candidate_bases(root_url)
+    robot = RobotCreate(website_id=website_id, url=bases[0], found_robots=False)
+
     errors = []
 
-    for base in candidate_bases(root_url):
+    for base in bases:
         url = f"{base}/robots.txt"
         try:
             response = session.get(url, timeout=TIMEOUT)
