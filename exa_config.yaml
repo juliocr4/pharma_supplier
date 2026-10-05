@@ -16,5 +16,5 @@ output_schema:
         properties:
           store_name:
             type: "string"
-          url_root:
+          root_url:
             type: "string"

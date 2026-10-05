@@ -37,6 +37,6 @@ markers = [
 ]
 
 [project.scripts]
-get-sites = "pharma_supplier.scrapping.get_sites:main"
+get-websites = "pharma_supplier.scrapping.get_websites:main"
 get-robots = "pharma_supplier.scrapping.get_robots:main"
 get-sitemaps = "pharma_supplier.scrapping.get_sitemaps:main"
