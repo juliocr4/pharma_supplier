@@ -1,6 +1,6 @@
 from pharma_supplier.db.models.base import Base
 from sqlalchemy.orm import Mapped, mapped_column
-from sqlalchemy import DateTime, String, Integer, Boolean, Text, func
+from sqlalchemy import DateTime, String, Integer, Boolean, Text, func, ForeignKey
 
 from datetime import datetime
 
@@ -13,7 +13,7 @@ class Robot(Base):
     )
 
     robot_id: Mapped[int] = mapped_column(primary_key=True)
-    website_id: Mapped[int] = mapped_column(Integer)
+    website_id: Mapped[int] = mapped_column(Integer, ForeignKey("pharma_supplier.websites.website_id"))
     url: Mapped[str] = mapped_column(String(512), index=True)
     found_robots: Mapped[bool] = mapped_column(Boolean)
     filename: Mapped[str] = mapped_column(String(512))

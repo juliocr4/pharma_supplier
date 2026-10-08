@@ -2,5 +2,7 @@ from pharma_supplier.schemas.product import ProductUpdate, ProductCreate, Produc
 from pharma_supplier.schemas.robot import RobotCreate
 from pharma_supplier.schemas.sitemap import SitemapCreate
 from pharma_supplier.schemas.website import WebsiteCreate
+from pharma_supplier.schemas.sitemap_item import SitemapItemCreate
 
-__all__ = ["ProductRead", "ProductCreate", "SitemapCreate", "ProductUpdate", "RobotCreate", "WebsiteCreate"]
+__all__ = ["ProductRead", "ProductCreate", "SitemapCreate", "ProductUpdate", "RobotCreate", "WebsiteCreate",
+           "SitemapItemCreate"]

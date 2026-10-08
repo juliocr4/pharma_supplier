@@ -33,10 +33,19 @@ CREATE TABLE pharma_supplier.robots (
 DROP TABLE IF EXISTS pharma_supplier.sitemaps;
 CREATE TABLE pharma_supplier.sitemaps (
     sitemap_id SERIAL PRIMARY KEY,
-	website_id INT,
+	website_id references pharma_supplier.websites(website_id) INT,
 	url VARCHAR(512),
 	founded_in_robots BOOLEAN
 	CONSTRAINT sitemaps_url_unique UNIQUE (url)
+	);
+
+DROP TABLE IF EXISTS pharma_supplier.sitemap_items;
+CREATE TABLE pharma_supplier.sitemap_items (
+    item_id SERIAL PRIMARY KEY,
+	sitemap_id INT REFERENCES pharma_supplier.sitemaps(sitemap_id),
+	website_id INT references pharma_supplier.websites(website_id),
+	url VARCHAR(512),
+	CONSTRAINT sitemap_item_unique_url UNIQUE (url)
 	);
 
 \c postgres;

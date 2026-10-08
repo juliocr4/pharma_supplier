@@ -40,3 +40,4 @@ markers = [
 get-websites = "pharma_supplier.scrapping.get_websites:main"
 get-robots = "pharma_supplier.scrapping.get_robots:main"
 get-sitemaps = "pharma_supplier.scrapping.get_sitemaps:main"
+crawl-sitemaps = "pharma_supplier.scrapping.crawl_sitemaps:main"
