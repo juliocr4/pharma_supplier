@@ -162,7 +162,7 @@ class ProductCreate(BaseModel):
         return v
 
 
-'''class ProductUpdate(BaseModel):
+class ProductUpdate(BaseModel):
     """
     Validated payload for updating a product record.
 
@@ -175,10 +175,10 @@ class ProductCreate(BaseModel):
     """
     
     name: str | None = None
-    price: Decimal | None = None'''
+    price: Decimal | None = None
 
 
-'''class ProductRead(BaseModel):
+class ProductRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)  # lets you build this from an ORM object
 
     id: int
@@ -186,4 +186,4 @@ class ProductCreate(BaseModel):
     name: str
     supplier_name: str
     price: Decimal
-    url: str'''
+    url: str
