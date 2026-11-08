@@ -7,3 +7,5 @@ BATCH_SIZE : 10000
 PRODUCT_TYPES : ["Product", "ProductGroup", "IndividualProduct", "Drug"]
 ORG_TYPES : ["Organization", "WebSite", "Store", "OnlineStore", "Pharmacy", "LocalBusiness", "Corporation"]
 NO_INVIMA_DIR : "/home/julio/projects/diplomado_ml/pharma_supplier/no_invima"
+ROW_FIELDS : ["sku", "name", "supplier_name", "brand", "price", "currency", "url", "registro_sanitario",
+              "availability", "in_stock", "invima_code", "invima_segment", "body_file", "error"]

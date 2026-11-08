@@ -94,11 +94,11 @@ class SitemapSettings(BaseModel):
     )
 
     @classmethod
-    def from_yaml(cls, yaml_path: Path | str) -> "RobotSettings":
+    def from_yaml(cls, yaml_path: Path | str) -> "SitemapSettings":
         """Load settings from a YAML file."""
         with open(yaml_path, "r", encoding="utf-8") as f:
             raw_data = yaml.safe_load(f) or {}
-        return RobotSettings.model_validate(raw_data)
+        return SitemapSettings.model_validate(raw_data)
 
 sitemap_settings = SitemapSettings.from_yaml("sitemap_config.yaml")
 
@@ -119,15 +119,15 @@ class SitemapCrawlerSettings(BaseModel):
             raw_data = yaml.safe_load(f) or {}
         return SitemapCrawlerSettings.model_validate(raw_data)
 
-sitemap_crawler_settings = SitemapSettings.from_yaml("sitemap_crawler_config.yaml")
+sitemap_crawler_settings = SitemapCrawlerSettings.from_yaml("sitemap_crawler_config.yaml")
 
 class ScrapeSettings(BaseModel):
     PER_DOMAIN_CONCURRENCY : int
     MAX_CONNECTIONS : int
     MAX_RETRIES : int
-    BACKOFF_BASE = float
-    RETRY_STATUS = list
-    BATCH_SIZE = int
+    BACKOFF_BASE : float
+    RETRY_STATUS : list
+    BATCH_SIZE : int
     PRODUCT_TYPES : list[str]
     ORG_TYPES : list[str]
     NO_INVIMA_DIR : str
