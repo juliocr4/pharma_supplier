@@ -37,16 +37,11 @@ def main():
     with DatabaseConnection() as db:
         db.connect()
         db_session = db.session()
-        # items = [[SitemapItemCreate(
-        #    item_id = 16820,
-        #    sitemap_id=4, website_id=3, url="https://www.cruzverde.com.co/desmaquillante-bioderma-sensibio-h2o-eye-frasco-x-125ml/COCV_540097.html")]]
 
         stmt = select(SitemapItem).where(
             ~exists().where(Product.item_id == SitemapItem.item_id)).where(
             SitemapItem.item_id.notin_(fails))
         items = db_session.scalars(stmt).all()
-
-        # items = db_session.scalars(select(SitemapItem).where(SitemapItem.item_id.not_in(prods))).all()
 
         log.info("Found %d items", len(items))
 
@@ -70,7 +65,7 @@ def main():
                     errors += 1
                     continue
                 try:
-                    repository.create(product)
+                    #repository.create(product)
                     success += 1
                 except IntegrityError as IE:
                     db_session.rollback()
