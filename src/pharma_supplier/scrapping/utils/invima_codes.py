@@ -12,6 +12,7 @@ Structures seen in official INVIMA resolutions and forms:
     ...any of them may end in -R1, -R2 (renewals)
     M-012345, L-004710 legacy format, only trusted right after the word INVIMA
 """
+
 import re
 
 STRUCTURED = re.compile(
@@ -56,13 +57,39 @@ _SEGMENTS = [
 
 
 def normalize(text: str) -> str:
-    """Unify dash variants and spaces around hyphens: '2024DM \u2013 0028402' -> '2024DM-0028402'."""
+    """
+    Unify dash variants and spaces around hyphens: '2024DM \u2013 0028402' -> '2024DM-0028402'.
+
+    Parameters
+    ----------
+    text : str
+        The string to be normalized.
+
+    Returns
+    -------
+    str
+        The normalized string.
+    """
+
     text = text.translate(_DASHES)
     return _SPACED_HYPHEN.sub("-", text)
 
 
 def extract_invima_codes(text: str) -> list[str]:
-    """Unique, upper-cased codes in order of appearance."""
+    """
+    Search invima codes inside text.
+
+    Parameters
+    ----------
+    text : str
+        The text in which the invima codes will be searched for.
+
+    Returns
+    -------
+    list[str]
+        List of string with the founded codes.
+    """
+
     text = normalize(text)
     found = [m.group("code") for m in STRUCTURED.finditer(text)]
     found += [m.group("code") for m in LEGACY.finditer(text)]
@@ -70,37 +97,22 @@ def extract_invima_codes(text: str) -> list[str]:
 
 
 def classify(code: str) -> str:
+    """"
+    Classify an invima code into its possible categories
+
+    Parameters
+    ----------
+    code : str
+        An invima code.
+
+    Returns
+    -------
+    str
+        The invima code's category or group. e.g. Medicamentos (M), Dispositivos medicos (DM)
+    """
+
     code = code.upper()
     for pattern, segment in _SEGMENTS:
         if pattern.match(code):
             return segment
     return "legacy_or_unknown"
-
-
-if __name__ == "__main__":
-    # Codes taken from real INVIMA resolutions
-    positives = {
-        "Registro sanitario INVIMA 2024DM-0028402": "2024DM-0028402",
-        "INVIMA 2024M-0021271": "2024M-0021271",
-        "INVIMA 2013L-0006798": "2013L-0006798",
-        "Reg. SD2024-0004715.": "SD2024-0004715",
-        "SD2024-0001725-R1": "SD2024-0001725-R1",
-        "PFT2024-0001430-R1": "PFT2024-0001430-R1",
-        "PFM2010-0001618": "PFM2010-0001618",
-        "Notificaci\u00f3n NSOC09875-21CO": "NSOC09875-21CO",
-        "RSA-0029524-2024": "RSA-0029524-2024",
-        "invima 2024dm \u2013 0028402": "2024DM-0028402",   # lowercase + en dash + spaces
-        "INVIMA M-012345": "M-012345",                     # legacy, anchored
-        "INVIMA: L-004710": "L-004710",
-    }
-    negatives = ["2024-10-19", "SKU-12345", "Tel 310 555-1234", "ABC123", "Lote A2024-1"]
-
-    for text, expected in positives.items():
-        got = extract_invima_codes(text)
-        assert got == [expected], (text, got)
-    for text in negatives:
-        assert extract_invima_codes(text) == [], (text, extract_invima_codes(text))
-
-    for code in ("2024DM-0028402", "SD2024-0004715-R1", "NSOC09875-21CO", "RSA-0029524-2024", "INVIMA 2024M-0021271"):
-        print(f"{code:22} -> {classify(code)}")
-    print("All tests passed")

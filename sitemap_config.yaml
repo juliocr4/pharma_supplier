@@ -1,0 +1,2 @@
+DEFAULT_SITEMAP_PATHS : ["/sitemap.xml", "/sitemap_index.xml"]
+TRY_DEFAULTS_WITHOUT_ROBOTS : true

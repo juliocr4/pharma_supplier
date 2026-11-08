@@ -1,0 +1,9 @@
+PER_DOMAIN_CONCURRENCY : 8
+MAX_CONNECTIONS : 100
+MAX_RETRIES : 0
+BACKOFF_BASE : 1.0
+RETRY_STATUS : [429, 500, 502, 503, 504]
+BATCH_SIZE : 10000
+PRODUCT_TYPES : ["Product", "ProductGroup", "IndividualProduct", "Drug"]
+ORG_TYPES : ["Organization", "WebSite", "Store", "OnlineStore", "Pharmacy", "LocalBusiness", "Corporation"]
+NO_INVIMA_DIR : "/home/julio/projects/diplomado_ml/pharma_supplier/no_invima"

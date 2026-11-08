@@ -7,6 +7,38 @@ from datetime import datetime
 
 
 class Robot(Base):
+    """
+        The robots.txt file of the websites.
+        The URL for robots.txt is guessed at https:www.website_url/robots.txt
+        and http:website_url/robots.txt
+
+        Maps to the ``pharma_supplier.robots`` table. Each row represents a
+        single robots.txt file.
+
+        Attributes
+        ----------
+        robot_id : int
+            Primary key. Auto-incrementing surrogate identifier.
+        website_id : str
+            The id of the website, Foreign key with pharma_supplier.websites.website_id.
+        url : str
+            The URL guessed for the robots.txt. ttps:www.website_url/robots.txt or http:website_url/robots.txt
+        found_robots : bool
+            If a robots.txt was found.
+        filename : str
+            The name of the file inside robots/ storing the robots.txt in case isn't found.
+        status_code : str
+            HTTP code of the request.
+        error : str
+            Error message in case the request fails.
+        scraped_at : str
+            Date and time when the product was scraped.
+
+        Notes
+        -----
+        Table is created in the ``pharma_supplier`` schema.
+    """
+
     __tablename__ = "robots"
     __table_args__ = (
         {"schema": "pharma_supplier"}

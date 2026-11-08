@@ -1,6 +1,6 @@
 from pharma_supplier.db.models.base import Base
 
-from sqlalchemy import DateTime, Numeric, String, UniqueConstraint, func
+from sqlalchemy import DateTime, Numeric, ForeignKey, func, Boolean, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from datetime import datetime
@@ -8,16 +8,71 @@ from decimal import Decimal
 
 
 class Product(Base):
-    __tablename__ = "products"
-    __table_args__ = (UniqueConstraint("sku", "supplier_name", name="uq_sku_supplier"),)
+    """
+        Products sold by the online stores.
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    sku: Mapped[str] = mapped_column(String(64), index=True)
-    name: Mapped[str] = mapped_column(String(256))
-    supplier_name: Mapped[str] = mapped_column(String(128))
-    price: Mapped[Decimal] = mapped_column(Numeric(10, 2))
-    url: Mapped[str] = mapped_column(String(512))
-    scraped_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+        Maps to the ``pharma_supplier.products`` table. Each row represents a
+        single product in a single store together with its price, brand, sanitary register, etc.
+
+        Attributes
+        ----------
+        product_id : int
+            Primary key. Auto-incrementing surrogate identifier.
+        item_id : int
+            Foreign key with table sitemap_items.
+        sku : str
+            Product's SKU.
+        name : str
+            Product's name.
+        supplier_name : str
+            The supplier's name. i.e. The online store's name.
+        brand : str
+            Product's brand.
+        price : decimal.Decimal
+            Product's price.
+        currency : str
+            The currency in which the price is displayed.
+        url : str
+            Product's URL.
+        availability : str
+            Availability according to https://schema.org
+            e.g. https://schema.org/InStock or https://schema.org/Discontinued.
+        in_stock : bool
+            If the product has stock or not.
+        invima_code : str | None
+            The product's sanitary register provided by the INVIMA.
+        invima_segment : str | None
+            The group that the product belongs to e.g. Medicaments (M), Medical Devices (DM).
+        body_file : str
+            File path to the file storing the HTML code when no INVIMA code was found to further debugging.
+        scraped_at : datetime.datetime
+            Date and time when the product was scraped.
+        error : str
+            Error message in case that the scraping process fails.
+
+        Notes
+        -----
+        Table is created in the ``pharma_supplier`` schema.
+    """
+
+    __tablename__ = "products"
+    __table_args__ = (
+        {"schema": "pharma_supplier"}
     )
+
+    product_id: Mapped[int] = mapped_column(primary_key=True)
+    item_id: Mapped[int] = mapped_column(ForeignKey("pharma_supplier.sitemap_items.item_id"))
+    sku: Mapped[str] = mapped_column(Text, index=True)
+    name: Mapped[str] = mapped_column(Text)
+    supplier_name: Mapped[str] = mapped_column(Text)
+    brand: Mapped[str] = mapped_column(Text)
+    price: Mapped[Decimal] = mapped_column(Numeric(10, 2))
+    currency: Mapped[str] = mapped_column(Text)
+    url: Mapped[str] = mapped_column(Text)
+    availability: Mapped[str] = mapped_column(Text)  # normalized schema.org value, e.g. "InStock"
+    in_stock: Mapped[bool] = mapped_column(Boolean)  # None = page didn't say
+    invima_code: Mapped[str | None] = mapped_column(Text, nullable=True)
+    invima_segment: Mapped[str | None] = mapped_column(Text, nullable = True)  # segment of the first code
+    body_file: Mapped[str] = mapped_column(Text)  # set only when NO code was found
+    scraped_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    error: Mapped[str] = mapped_column(Text)

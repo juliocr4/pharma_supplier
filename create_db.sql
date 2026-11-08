@@ -48,4 +48,24 @@ CREATE TABLE pharma_supplier.sitemap_items (
 	CONSTRAINT sitemap_item_unique_url UNIQUE (url)
 	);
 
+DROP TABLE IF EXISTS pharma_supplier.products;
+CREATE TABLE pharma_supplier.products (
+    product_id SERIAL PRIMARY KEY,
+    item_id INT REFERENCES pharma_supplier.sitemap_items(item_id),
+    sku VARCHAR(64),
+    name VARCHAR(512),
+    supplier_name VARCHAR(512),
+    brand VARCHAR(200),
+    price DECIMAL,
+    currency VARCHAR(10),
+    url VARCHAR(512),
+    availability VARCHAR(20),
+    in_stock BOOLEAN,
+    invima_segment VARCHAR(100),
+    invima_code VARCHAR(100),
+    body_file VARCHAR(100),
+    scraped_at TIMESTAMPTZ DEFAULT now(),
+    error TEXT
+	);
+
 \c postgres;
