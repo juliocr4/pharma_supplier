@@ -1,4 +1,0 @@
-OUTPUT_DIR : "/home/julio/projects/diplomado_ml/pharma_supplier/robots"
-TIMEOUT : [5, 15]
-MAX_WORKERS : 10
-USER_AGENT : "Mozilla/5.0 (compatible; RobotsCollector/1.0)"
