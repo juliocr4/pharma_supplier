@@ -26,3 +26,6 @@ htmlcov/
 /no_invima/
 /dump*.sql
 /datos/
+/api/
+/backups/
+/tmp/
