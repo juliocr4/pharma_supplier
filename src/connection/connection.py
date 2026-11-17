@@ -7,7 +7,7 @@ from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
-from pharma_supplier.config import DBSettings, db_settings
+from configuration import DBSettings, db_settings
 
 logger = logging.getLogger(__name__)
 
@@ -97,7 +97,7 @@ class DatabaseConnection:
 
         if self._engine is not None:
             return
-        self._engine = create_engine(self.url, pool_pre_ping=True)
+        self._engine = create_engine(self.url, pool_pre_ping=True, connect_args={"options": "-csearch_path=datos_abiertos,pharma_supplier,public"})
         self._session_factory = sessionmaker(bind=self._engine, expire_on_commit=False)
         logger.info("Database engine created for host=%s db=%s", self._config.host, self._config.name)
 
