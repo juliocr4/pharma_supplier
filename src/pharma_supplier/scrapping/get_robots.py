@@ -3,12 +3,12 @@ from sqlalchemy import select
 from tqdm import tqdm
 from tqdm.contrib.logging import logging_redirect_tqdm
 
-from pharma_supplier.logger_config import get_logger
-from pharma_supplier.db.connection import DatabaseConnection
+from configuration.logger_config import get_logger
+from connection.connection import DatabaseConnection
 from pharma_supplier.db.models import Website
 from pharma_supplier.db.repositories import RobotRepository
 from pharma_supplier.scrapping.utils import fetch_robots, save_robots, build_session
-from pharma_supplier.config import robot_settings
+from configuration import robot_settings
 
 
 log = get_logger("get_robots")

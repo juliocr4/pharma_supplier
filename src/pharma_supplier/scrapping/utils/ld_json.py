@@ -6,7 +6,7 @@ import re
 from collections.abc import Iterator
 
 from pharma_supplier.scrapping.utils import parse_price, clean_url, non_url_text, name_of, deref, lower_keys, clean_text
-from pharma_supplier.config import scrape_settings
+from configuration import scrape_settings
 
 
 PRODUCT_TYPES = scrape_settings.PRODUCT_TYPES

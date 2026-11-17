@@ -2,13 +2,13 @@ import re
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
-from pharma_supplier.db.connection import DatabaseConnection
+from connection.connection import DatabaseConnection
 from pharma_supplier.db.models import Robot
 from pharma_supplier.db.repositories import SitemapRepository
 from pharma_supplier.schemas.sitemap import SitemapCreate
-from pharma_supplier.logger_config import get_logger
+from configuration.logger_config import get_logger
 from pharma_supplier.scrapping.utils import RobotInfo, candidate_sitemaps
-from pharma_supplier.config import sitemap_settings, robot_settings
+from configuration import sitemap_settings, robot_settings
 
 
 ROBOTS_DIR = robot_settings.OUTPUT_DIR

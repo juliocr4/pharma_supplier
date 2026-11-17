@@ -3,8 +3,8 @@ from unittest.mock import MagicMock, patch
 import pytest
 from sqlalchemy.exc import SQLAlchemyError
 
-from pharma_supplier.config import DBSettings
-from pharma_supplier.db.connection import DatabaseConnection
+from configuration import DBSettings
+from connection.connection import DatabaseConnection
 
 
 @pytest.fixture

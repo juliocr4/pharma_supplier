@@ -10,7 +10,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-from pharma_supplier.config import sitemap_crawler_settings
+from configuration import sitemap_crawler_settings
 
 TIMEOUT = sitemap_crawler_settings.TIMEOUT
 MAX_DEPTH = sitemap_crawler_settings.MAX_DEPTH

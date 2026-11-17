@@ -5,13 +5,13 @@ from sqlalchemy.exc import IntegrityError
 from tqdm import tqdm
 from tqdm.contrib.logging import logging_redirect_tqdm
 
-from pharma_supplier.db.connection import DatabaseConnection
+from connection.connection import DatabaseConnection
 from pharma_supplier.db.models import Sitemap
-from pharma_supplier.logger_config import get_logger
+from configuration.logger_config import get_logger
 from pharma_supplier.db.repositories import SitemapItemRepository
 from pharma_supplier.schemas.sitemap_item import SitemapItemCreate
 from pharma_supplier.scrapping.utils.crawl import build_session, crawl_sitemap
-from pharma_supplier.config import sitemap_settings, sitemap_crawler_settings
+from configuration import sitemap_settings, sitemap_crawler_settings
 
 
 log = get_logger("crawl_sitemaps")

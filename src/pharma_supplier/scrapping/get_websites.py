@@ -1,7 +1,7 @@
 import sys
 from pydantic import ValidationError
 
-from pharma_supplier.logger_config import get_logger
+from configuration.logger_config import get_logger
 from pharma_supplier.scrapping.utils import  run_exa_agent, save_stores
 
 

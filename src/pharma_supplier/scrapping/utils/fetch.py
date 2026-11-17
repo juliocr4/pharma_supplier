@@ -15,7 +15,7 @@ import logging
 from pharma_supplier.scrapping.utils.invima_codes import classify
 from pharma_supplier.schemas.sitemap_item import SitemapItemCreate
 from pharma_supplier.scrapping.utils import process_page
-from pharma_supplier.config import scrape_settings
+from configuration import scrape_settings
 
 PER_DOMAIN_CONCURRENCY = scrape_settings.PER_DOMAIN_CONCURRENCY
 MAX_CONNECTIONS = scrape_settings.MAX_CONNECTIONS

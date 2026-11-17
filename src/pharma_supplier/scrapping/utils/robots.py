@@ -7,7 +7,7 @@ from pathlib import Path
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
-from pharma_supplier.config import robot_settings
+from configuration import robot_settings
 
 
 @dataclass

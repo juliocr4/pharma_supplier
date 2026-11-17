@@ -1,5 +1,5 @@
-from pharma_supplier.config import APIKeysSettings, ExaSettings
-from pharma_supplier.db.connection import DatabaseConnection
+from configuration import APIKeysSettings, ExaSettings
+from connection.connection import DatabaseConnection
 from pharma_supplier.db.repositories import WebsiteRepository
 from pharma_supplier.schemas.website import WebsiteCreate
 from sqlalchemy.exc import IntegrityError

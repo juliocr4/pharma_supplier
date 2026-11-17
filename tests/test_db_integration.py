@@ -1,8 +1,8 @@
 import pytest
 from testcontainers.community.postgres import PostgresContainer
 
-from pharma_supplier.config import DBSettings
-from pharma_supplier.db.connection import DatabaseConnection
+from configuration import DBSettings
+from connection.connection import DatabaseConnection
 
 
 @pytest.mark.integration

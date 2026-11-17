@@ -6,13 +6,13 @@ from dataclasses import asdict
 
 import pandas as pd
 
-from pharma_supplier.logger_config import get_logger
+from configuration.logger_config import get_logger
 from pharma_supplier.schemas.product import ProductCreate
 from pharma_supplier.db.repositories import ProductRepository
-from pharma_supplier.db.connection import DatabaseConnection
+from connection.connection import DatabaseConnection
 from pharma_supplier.db.models import SitemapItem, Product
 from pharma_supplier.scrapping.utils import scrape_batch
-from pharma_supplier.config import scrape_settings
+from configuration import scrape_settings
 
 from sqlalchemy import select, exists
 from sqlalchemy.exc import IntegrityError

@@ -1,3 +1,3 @@
-from pharma_supplier.db.connection import DatabaseConnection
+from connection.connection import DatabaseConnection
 
 __all__ = ["DatabaseConnection"]
