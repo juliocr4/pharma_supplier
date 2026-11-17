@@ -4,6 +4,7 @@ from sqlalchemy import Date, Text, Numeric, Integer, Boolean, String
 from sqlalchemy.orm import Mapped, mapped_column
 from datetime import date
 
+# TODO: Agregar registro_norm y registro_reno
 class CumVigente(Base):
 
     __tablename__ = "cum_vigentes"
