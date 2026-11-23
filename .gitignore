@@ -32,3 +32,5 @@ htmlcov/
 
 /doc/*
 !/doc/*.pdf
+
+*.csv
