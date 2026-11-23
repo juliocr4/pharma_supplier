@@ -1,0 +1,1 @@
+from etl.extraction.get_table import get_table_by_id
