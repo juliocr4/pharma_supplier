@@ -50,7 +50,9 @@ def run_exa_agent(
         raise RuntimeError(f"Run {run.id} finished without structured output")
     return output
 
-def save_stores(stores: list[dict]) -> tuple[int, int, int]:
+def save_stores(
+        stores: list[dict],
+        log: logging.Logger | None) -> tuple[int, int, int]:
     """
     Insert stores one by one; a bad store never stops the others.
 
@@ -66,6 +68,7 @@ def save_stores(stores: list[dict]) -> tuple[int, int, int]:
         already present in the database and the ones which failed respectively
     """
     created = duplicates = failed = 0
+    log = log if log else logging.getLogger(__name__)
 
     with DatabaseConnection() as db:
         db.connect()
