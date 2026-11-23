@@ -29,3 +29,6 @@ htmlcov/
 /api/
 /backups/
 /tmp/
+
+/doc/*
+!/doc/*.pdf

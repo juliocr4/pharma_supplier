@@ -1,3 +1,0 @@
-\begin{MintedVerbatim}[commandchars=\\\{\}]
-\PYG{+w}{	}initdb\PYG{+w}{ }\PYGZhy{}D\PYG{+w}{ }/var/lib/postgres/data
-\end{MintedVerbatim}

@@ -1,5 +1,0 @@
-
-parameter1=$1
-parameter2=$2
-
-echo Here is $parameter1 and $parameter2
