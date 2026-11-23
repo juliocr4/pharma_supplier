@@ -1,0 +1,2 @@
+from etl.transformation.med_vigentes import trans_med_vigentes
+from etl.transformation.nso_vigentes import trans_nso_vigentes
