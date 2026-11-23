@@ -44,5 +44,3 @@ class Website(Base):
     root_url: Mapped[str] = mapped_column(String(512), index=True)
     store_name: Mapped[str | None] = mapped_column(String(512), nullable=True)
     scraped_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-    city: Mapped[str | None] = mapped_column(String(100))
-    state: Mapped[str | None] = mapped_column(String(100))
