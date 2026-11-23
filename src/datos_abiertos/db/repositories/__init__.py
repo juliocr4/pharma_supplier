@@ -1,1 +1,0 @@
-from datos_abiertos.db.repositories.cum_vigentes import CumVigenteRepository

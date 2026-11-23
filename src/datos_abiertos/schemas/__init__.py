@@ -1,3 +1,0 @@
-#from datos_abiertos.schemas.logistic import LogisticCreate
-from datos_abiertos.schemas.cum_vigentes import CumVigenteCreate
-from datos_abiertos.schemas.precio_maximo import PrecioMaximoCreate
