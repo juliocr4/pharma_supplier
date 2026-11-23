@@ -45,8 +45,8 @@ markers = [
 ]
 
 [project.scripts]
-get-websites = "pharma_supplier.scrapping.get_websites:main"
-get-robots = "pharma_supplier.scrapping.get_robots:main"
-get-sitemaps = "pharma_supplier.scrapping.get_sitemaps:main"
-crawl-sitemaps = "pharma_supplier.scrapping.crawl_sitemaps:main"
-scrape-prices = "pharma_supplier.scrapping.scrape_prices:main"
+get-websites = "web_scraping.scrapping.get_websites:main"
+get-robots = "web_scraping.scrapping.get_robots:main"
+get-sitemaps = "web_scraping.scrapping.get_sitemaps:main"
+crawl-sitemaps = "web_scraping.scrapping.crawl_sitemaps:main"
+scrape-prices = "web_scraping.scrapping.scrape_prices:main"
