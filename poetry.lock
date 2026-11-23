@@ -4750,6 +4750,21 @@ files = [
 ]
 
 [[package]]
+name = "sodapy"
+version = "2.2.0"
+description = "Python library for the Socrata Open Data API"
+optional = false
+python-versions = "*"
+groups = ["main"]
+files = [
+    {file = "sodapy-2.2.0-py2.py3-none-any.whl", hash = "sha256:18f13bdec1891f3430ea138354d4aa4a1adfb77893a2f0d577601024221157c4"},
+    {file = "sodapy-2.2.0.tar.gz", hash = "sha256:58af376d3bb0dc3a1edc7c8cf9938f5de8f558b35e240438dd83647ac3621981"},
+]
+
+[package.dependencies]
+requests = ">=2.28.1"
+
+[[package]]
 name = "soupsieve"
 version = "2.10"
 description = "A modern CSS selector implementation for Beautiful Soup."
@@ -5807,4 +5822,4 @@ dev = ["pytest", "setuptools"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.14,<3.15"
-content-hash = "8b250ddf86be56963c8bcfa12f6e0246b689adf1682276eeb9f710e14947a9a8"
+content-hash = "71a0d80cd4ceaa0a5a19c01cc25e6f0de42add454e9bb92825066c5c46bc7760"
