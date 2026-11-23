@@ -1,1 +1,1 @@
-from src.connection.connection import DatabaseConnection
+from connection.connection import DatabaseConnection
