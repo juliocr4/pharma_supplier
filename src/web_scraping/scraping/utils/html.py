@@ -5,8 +5,8 @@ from urllib.parse import urlsplit
 import hashlib
 
 import logging
-from web_scraping.scrapping.utils.ld_json import extract_jsonld_product
-from web_scraping.scrapping.utils.invima_codes import extract_invima_codes
+from web_scraping.scraping.utils.ld_json import extract_jsonld_product
+from web_scraping.scraping.utils.invima_codes import extract_invima_codes
 
 
 _HTML_PARSER = etree.HTMLParser(encoding="utf-8")

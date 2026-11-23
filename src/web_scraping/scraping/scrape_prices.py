@@ -11,7 +11,7 @@ from web_scraping.schemas.product import ProductCreate
 from web_scraping.db.repositories import ProductRepository
 from connection.connection import DatabaseConnection
 from web_scraping.db.models import SitemapItem, Product
-from web_scraping.scrapping.utils import scrape_batch
+from web_scraping.scraping.utils import scrape_batch
 from configuration import scrape_settings
 
 from sqlalchemy import select, exists

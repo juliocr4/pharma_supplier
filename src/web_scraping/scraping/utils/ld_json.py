@@ -5,7 +5,7 @@ import json
 import re
 from collections.abc import Iterator
 
-from web_scraping.scrapping.utils import parse_price, clean_url, non_url_text, name_of, deref, lower_keys, clean_text
+from web_scraping.scraping.utils import parse_price, clean_url, non_url_text, name_of, deref, lower_keys, clean_text
 from configuration import scrape_settings
 
 

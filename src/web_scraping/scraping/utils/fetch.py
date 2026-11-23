@@ -12,9 +12,9 @@ from decimal import Decimal
 from dataclasses import dataclass, field
 import logging
 
-from web_scraping.scrapping.utils.invima_codes import classify
+from web_scraping.scraping.utils.invima_codes import classify
 from web_scraping.schemas.sitemap_item import SitemapItemCreate
-from web_scraping.scrapping.utils import process_page
+from web_scraping.scraping.utils import process_page
 from configuration import scrape_settings
 
 PER_DOMAIN_CONCURRENCY = scrape_settings.PER_DOMAIN_CONCURRENCY

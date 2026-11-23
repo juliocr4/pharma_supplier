@@ -2,7 +2,7 @@ import sys
 from pydantic import ValidationError
 
 from configuration.logger_config import get_logger
-from web_scraping.scrapping.utils import  run_exa_agent, save_stores
+from web_scraping.scraping.utils import  run_exa_agent, save_stores
 
 
 log = get_logger("get_websites")

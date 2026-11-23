@@ -10,7 +10,7 @@ from web_scraping.db.models import Sitemap
 from configuration.logger_config import get_logger
 from web_scraping.db.repositories import SitemapItemRepository
 from web_scraping.schemas.sitemap_item import SitemapItemCreate
-from web_scraping.scrapping.utils.crawl import build_session, crawl_sitemap
+from web_scraping.scraping.utils.crawl import build_session, crawl_sitemap
 from configuration import sitemap_settings, sitemap_crawler_settings
 
 

@@ -7,7 +7,7 @@ from configuration.logger_config import get_logger
 from connection.connection import DatabaseConnection
 from web_scraping.db.models import Website
 from web_scraping.db.repositories import RobotRepository
-from web_scraping.scrapping.utils import fetch_robots, save_robots, build_session
+from web_scraping.scraping.utils import fetch_robots, save_robots, build_session
 from configuration import robot_settings
 
 
