@@ -1,7 +1,7 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class APIKeysSettings(BaseSettings):
+class SODASettings(BaseSettings):
     token : str
     keyid : str
     keysecret : str
@@ -12,4 +12,4 @@ class APIKeysSettings(BaseSettings):
         extra="ignore",
     )
 
-soda_auth = APIKeysSettings()
+soda_auth = SODASettings()
