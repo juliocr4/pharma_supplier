@@ -97,7 +97,7 @@ class DatabaseConnection:
 
         if self._engine is not None:
             return
-        self._engine = create_engine(self.url, pool_pre_ping=True, connect_args={"options": "-csearch_path=datos_abiertos,pharma_supplier,public"})
+        self._engine = create_engine(self.url, pool_pre_ping=True, connect_args={"options": "-csearch_path=scraping,public"})
         self._session_factory = sessionmaker(bind=self._engine, expire_on_commit=False)
         logger.info("Database engine created for host=%s db=%s", self._config.host, self._config.name)
 

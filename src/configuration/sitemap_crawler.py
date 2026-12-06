@@ -20,4 +20,4 @@ class SitemapCrawlerSettings(BaseModel):
             raw_data = yaml.safe_load(f) or {}
         return SitemapCrawlerSettings.model_validate(raw_data)
 
-sitemap_crawler_settings = SitemapCrawlerSettings.from_yaml("sitemap_crawler_config.yaml")
+sitemap_crawler_settings = SitemapCrawlerSettings.from_yaml("configs/web_scraping/sitemap_crawler_config.yaml")

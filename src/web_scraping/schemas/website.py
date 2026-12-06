@@ -21,7 +21,8 @@ class WebsiteCreate(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
     root_url: str
-    store_name: str | None = Field(default=None, max_length=255)
+    store_name: str | None
+    commercial_id: int | None
 
     @field_validator("root_url", mode="before")
     @classmethod

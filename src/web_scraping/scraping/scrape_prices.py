@@ -6,10 +6,10 @@ from dataclasses import asdict
 
 import pandas as pd
 
-from configuration.logger_config import get_logger
+from configuration import get_logger
 from web_scraping.schemas.product import ProductCreate
 from web_scraping.db.repositories import ProductRepository
-from connection.connection import DatabaseConnection
+from connection import DatabaseConnection
 from web_scraping.db.models import SitemapItem, Product
 from web_scraping.scraping.utils import scrape_batch
 from configuration import scrape_settings

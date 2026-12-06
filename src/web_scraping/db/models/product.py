@@ -1,6 +1,6 @@
 from web_scraping.db.models.base import Base
 
-from sqlalchemy import DateTime, Numeric, ForeignKey, func, Boolean, Text
+from sqlalchemy import DateTime, Numeric, ForeignKey, func, Boolean, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from datetime import datetime
@@ -57,22 +57,23 @@ class Product(Base):
 
     __tablename__ = "products"
     __table_args__ = (
-        {"schema": "pharma_supplier"}
+        UniqueConstraint("root_url", name="uq_root_url"),
+        {"schema": "scraping"}
     )
 
     product_id: Mapped[int] = mapped_column(primary_key=True)
-    item_id: Mapped[int] = mapped_column(ForeignKey("pharma_supplier.sitemap_items.item_id"))
-    sku: Mapped[str] = mapped_column(Text, index=True)
-    name: Mapped[str] = mapped_column(Text)
-    supplier_name: Mapped[str] = mapped_column(Text)
-    brand: Mapped[str] = mapped_column(Text)
-    price: Mapped[Decimal] = mapped_column(Numeric(10, 2))
-    currency: Mapped[str] = mapped_column(Text)
-    url: Mapped[str] = mapped_column(Text)
-    availability: Mapped[str] = mapped_column(Text)  # normalized schema.org value, e.g. "InStock"
-    in_stock: Mapped[bool] = mapped_column(Boolean)  # None = page didn't say
-    invima_code: Mapped[str | None] = mapped_column(Text, nullable=True)
-    invima_segment: Mapped[str | None] = mapped_column(Text, nullable = True)  # segment of the first code
-    body_file: Mapped[str] = mapped_column(Text)  # set only when NO code was found
+    website_id: Mapped[int] = mapped_column(ForeignKey("pharma.websites.website_id"))
+    sku: Mapped[str | None] = mapped_column(Text, nullable=True)
+    store_name: Mapped[str | None] = mapped_column(Text, nullable=True)
+    supplier_name: Mapped[str | None] = mapped_column(Text, nullable=True)
+    brand: Mapped[str | None] = mapped_column(Text, nullable=True)
+    price: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
+    currency: Mapped[str | None] = mapped_column(Text, nullable=True)
+    root_url: Mapped[str | None] = mapped_column(Text, nullable=True)
+    availability: Mapped[str | None] = mapped_column(Text, nullable=True)  # normalized schema.org value, e.g. "InStock"
+    in_stock: Mapped[bool | None] = mapped_column(Boolean, nullable=True)  # None = page didn't say
+    register: Mapped[str | None] = mapped_column(Text, nullable=True)
+    category: Mapped[str | None] = mapped_column(Text, nullable = True)  # segment of the first code
+    # body_file: Mapped[str] = mapped_column(Text)  # set only when NO code was found
     scraped_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-    error: Mapped[str] = mapped_column(Text)
+    # error: Mapped[str] = mapped_column(Text)

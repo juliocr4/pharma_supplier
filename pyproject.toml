@@ -1,52 +1,70 @@
-[project]
+
+[tool.poetry]
 name = "pharma-supplier"
 version = "0.1.0"
 description = ""
-authors = [
-    {name = "Julio C. Restrepo",email = "jc.restrepor@gmail.com"}
-]
+authors = ["Julio C. Restrepo <jc.restrepor@gmail.com>"]
 readme = "README.md"
-requires-python = ">=3.14,<3.15"
-dependencies = [
-    "pydantic-settings (>=2.15.0,<3.0.0)",
-    "sqlalchemy (>=2.0.54,<3.0.0)",
-    "psycopg (>=3.3.6,<4.0.0)",
-    "exa-py (>=2.22.2,<3.0.0)",
-    "pyyaml (>=6.0.3,<7.0.0)",
-    "tqdm (>=4.70.1,<5.0.0)",
-    "lxml (>=6.1.3,<7.0.0)",
-    "fastapi (>=0.162.0,<0.163.0)",
-    "uvicorn (>=0.54.0,<0.55.0)",
-    "playwright (>=1.64.1,<2.0.0)",
-    "pandas (>1.5,<3.0)",
-    "fg-data-profiling (>=4.20.0,<5.0.0)",
-    "streamlit (>=1.67.0,<2.0.0)",
-    "sodapy (>=2.2.0,<3.0.0)",
+
+packages = [
+    #{ include = "app", from = "src" },
+    #{ include = "dashboard", from = "src" },
+    { include = "shared", from = "src" },
+    { include = "web_scraping", from = "src" },
+    #{ include = "etl", from = "src" },
+]
+
+[tool.poetry.dependencies]
+python = ">=3.14,<3.15"
+
+pydantic-settings = ">=2.15.0,<3.0.0"
+sqlalchemy = ">=2.0.54,<3.0.0"
+psycopg = ">=3.3.6,<4.0.0"
+pyyaml = ">=6.0.3,<7.0.0"
+tqdm = ">=4.70.1,<5.0.0"
+pandas = ">1.5,<3.0"
+
+[tool.poetry.group.dev]
+optional = true
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=9.1.1,<10.0.0"
+pytest-cov = ">=7.1.0,<8.0.0"
+testcontainers = { version = ">=4.15.0,<5.0.0", extras = ["postgres"] }
+jupyterlab = ">=4.6.4,<5.0.0"
+
+[tool.poetry.group.web_scraping]
+optional = true
+
+[tool.poetry.group.web_scraping.dependencies]
+exa-py = ">=2.22.2,<3.0.0"
+lxml = ">=6.1.3,<7.0.0"
+
+#[tool.poetry.group.app.dependencies]
+#fastapi = ">=0.162.0,<0.163.0"
+#uvicorn = ">=0.54.0,<0.55.0"
+#
+#[tool.poetry.group.etl.dependencies]
+#sodapy = ">=2.2.0,<3.0.0"
+#
+#[tool.poetry.group.dashboard.dependencies]
+#streamlit = ">=1.67.0,<2.0.0"
+
+[tool.poetry.scripts]
+get-websites = "web_scraping.scraping.get_websites:main"
+get-robots = "web_scraping.scraping.get_robots:main"
+get-sitemaps = "web_scraping.scraping.get_sitemaps:main"
+get-itemsurls = "web_scraping.scraping.crawl_sitemaps:main"
+get-prices = "web_scraping.scraping.scrape_prices:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra -q --cov=src --cov-report=term-missing"
+markers = [
+    "integration: marks tests that require a real database (deselect with '-m \"not integration\"')",
 ]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
-
-[dependency-groups]
-dev = [
-    "pytest (>=9.1.1,<10.0.0)",
-    "pytest-cov (>=7.1.0,<8.0.0)",
-    "testcontainers[postgres] (>=4.15.0,<5.0.0)",
-    "jupyterlab (>=4.6.4,<5.0.0)"
-]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
-addopts = "-ra -q --cov=pharma_supplier --cov-report=term-missing"
-markers = [
-    "integration: marks tests that require a real database (deselect with '-m \"not integration\"')",
-]
-
-[project.scripts]
-get-websites = "web_scraping.scrapping.get_websites:main"
-get-robots = "web_scraping.scrapping.get_robots:main"
-get-sitemaps = "web_scraping.scrapping.get_sitemaps:main"
-crawl-sitemaps = "web_scraping.scrapping.crawl_sitemaps:main"
-scrape-prices = "web_scraping.scrapping.scrape_prices:main"

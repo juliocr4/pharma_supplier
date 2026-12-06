@@ -2,7 +2,7 @@ import pytest
 from testcontainers.community.postgres import PostgresContainer
 
 from configuration import DBSettings
-from connection.connection import DatabaseConnection
+from connection import DatabaseConnection
 
 
 @pytest.mark.integration

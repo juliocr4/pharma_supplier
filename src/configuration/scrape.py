@@ -28,4 +28,4 @@ class ScrapeSettings(BaseModel):
             raw_data = yaml.safe_load(f) or {}
         return ScrapeSettings.model_validate(raw_data)
 
-scrape_settings = ScrapeSettings.from_yaml("scrape_config.yaml")
+scrape_settings = ScrapeSettings.from_yaml("configs/web_scraping/scrape_config.yaml")

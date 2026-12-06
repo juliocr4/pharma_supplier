@@ -4,7 +4,7 @@ import pytest
 from sqlalchemy.exc import SQLAlchemyError
 
 from configuration import DBSettings
-from connection.connection import DatabaseConnection
+from connection import DatabaseConnection
 
 
 @pytest.fixture

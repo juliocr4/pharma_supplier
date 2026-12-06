@@ -1,8 +1,8 @@
 import sys
 from pydantic import ValidationError
 
-from configuration.logger_config import get_logger
-from web_scraping.scraping.utils import  run_exa_agent, save_stores
+from configuration import get_logger
+from web_scraping.scraping.utils import save_stores, run_exa_agent
 
 
 log = get_logger("get_websites")
@@ -29,7 +29,7 @@ def main() -> int:
     log.info("Agent returned %d stores", len(stores))
 
     try:
-        created, duplicates, failed = save_stores(stores)
+        created, duplicates, failed = save_stores(stores, log = log)
     except Exception:
         log.exception("Database error, nothing more could be saved")
         return 1

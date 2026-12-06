@@ -19,4 +19,4 @@ class SitemapSettings(BaseModel):
             raw_data = yaml.safe_load(f) or {}
         return SitemapSettings.model_validate(raw_data)
 
-sitemap_settings = SitemapSettings.from_yaml("sitemap_config.yaml")
+sitemap_settings = SitemapSettings.from_yaml("configs/web_scraping/sitemap_config.yaml")

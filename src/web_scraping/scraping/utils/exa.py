@@ -1,5 +1,5 @@
 from configuration import APIKeysSettings, ExaSettings
-from connection.connection import DatabaseConnection
+from connection import DatabaseConnection
 from web_scraping.db.repositories import WebsiteRepository
 from web_scraping.schemas.website import WebsiteCreate
 from sqlalchemy.exc import IntegrityError
@@ -52,7 +52,7 @@ def run_exa_agent(
 
 def save_stores(
         stores: list[dict],
-        log: logging.Logger | None) -> tuple[int, int, int]:
+        log: logging.Logger | None = None) -> tuple[int, int, int]:
     """
     Insert stores one by one; a bad store never stops the others.
 

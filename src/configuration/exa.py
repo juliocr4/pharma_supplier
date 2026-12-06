@@ -48,4 +48,4 @@ class ExaSettings(BaseModel):
             raw_data = yaml.safe_load(f) or {}
         return ExaSettings.model_validate(raw_data)
 
-exa_settings = ExaSettings.from_yaml("exa_config.yaml")
+exa_settings = ExaSettings.from_yaml("configs/web_scraping/exa_config.yaml")

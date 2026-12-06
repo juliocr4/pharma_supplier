@@ -16,7 +16,7 @@ __pycache__/
 htmlcov/
 
 # Env
-.env
+.env.local
 
 .idea/
 /notebooks/

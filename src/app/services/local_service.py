@@ -1,7 +1,7 @@
 from sqlalchemy import select, text
 
 from src.datos_abiertos.db.models import CumVigente
-from src.connection import DatabaseConnection
+from connection import DatabaseConnection
 
 SEARCH_SQL = text("""
     SELECT cv.*,

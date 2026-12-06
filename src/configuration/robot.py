@@ -21,4 +21,4 @@ class RobotSettings(BaseModel):
             raw_data = yaml.safe_load(f) or {}
         return RobotSettings.model_validate(raw_data)
 
-robot_settings = RobotSettings.from_yaml("robot_config.yaml")
+robot_settings = RobotSettings.from_yaml("configs/web_scraping/robot_config.yaml")

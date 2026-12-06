@@ -62,21 +62,19 @@ class ProductCreate(BaseModel):
 
     model_config = ConfigDict(str_strip_whitespace=True)
 
-    item_id: int
+    website_id: int
     sku: str | None = None
-    name: str | None = None
+    store_name: str | None = None
     supplier_name: str | None = None
     brand: str | None = None
     price: float | None = None
     currency: str | None = None
-    url: str | None = None
-    availability: str | None = None  # normalized schema.org value, e.g. "InStock"
-    in_stock: bool | None = None  # None = page didn't say
-    invima_segment: str | None = None
-    invima_code: str | None = None
-    body_file: str | None = None
+    root_url: str | None = None
+    availability: str | None = None
+    in_stock: bool | None = None
+    register: str | None = None
+    category: str | None = None
     scraped_at: str | None = None
-    error: str | None = None
 
     @field_validator("sku", "supplier_name", "name")
     @classmethod

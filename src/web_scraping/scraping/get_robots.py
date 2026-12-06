@@ -3,8 +3,8 @@ from sqlalchemy import select
 from tqdm import tqdm
 from tqdm.contrib.logging import logging_redirect_tqdm
 
-from configuration.logger_config import get_logger
-from connection.connection import DatabaseConnection
+from configuration import get_logger
+from connection import DatabaseConnection
 from web_scraping.db.models import Website
 from web_scraping.db.repositories import RobotRepository
 from web_scraping.scraping.utils import fetch_robots, save_robots, build_session

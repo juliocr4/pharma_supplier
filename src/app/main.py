@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from src.app.api.routes import local
 from src.datos_abiertos.db.models import CumVigente
 from src.datos_abiertos.db.models.base import Base
-from src.connection.connection import DatabaseConnection
+from connection import DatabaseConnection
 
 
 
